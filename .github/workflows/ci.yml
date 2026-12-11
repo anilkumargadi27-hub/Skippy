@@ -1,0 +1,23 @@
+name: Verify courier demo
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pip install -r backend/requirements.txt httpx==0.28.1
+      - run: python -m backend.evaluate
+      - run: cd frontend && npm ci && npm run build
+      - run: |
+          python -m uvicorn backend.main:app --port 8041 --no-access-log &
+          curl --retry 10 --retry-connrefused http://localhost:8041/api/health
+          cd frontend && npm test
+      - run: docker build -t skyppy .
