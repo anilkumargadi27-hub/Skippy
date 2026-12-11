@@ -8,21 +8,71 @@ A mobile-first internship demo by [Gadi Anilkumar](https://github.com/anilkumarg
 
 ![Local homepage](screenshots/home.png)
 
-## Run locally
+## Setup steps
 
-Use Python 3.12 and Node 24. From the repository root in an activated Python environment run
+Install Git, Python 3.12 and Node.js 24 with npm. No API key or separate database server is required.
+
+### 1. Clone the repository
 
 ```sh
-pip install -r backend/requirements.txt httpx==0.28.1
+git clone https://github.com/anilkumargadi27-hub/Skippy.git
+cd Skippy
+```
+
+### 2. Create and activate a Python environment
+
+**Windows (Command Prompt)**
+
+```bat
+py -3.12 -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+**macOS or Linux**
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies and build the frontend
+
+Run these commands from the folder containing this README.
+
+```sh
+python -m pip install -r backend/requirements.txt httpx==0.28.1
 cd frontend
 npm ci
 npm run build
 cd ..
-python -m backend.evaluate
+```
+
+### 4. Start the app
+
+```sh
 python -m uvicorn backend.main:app --port 8041 --no-access-log
 ```
 
-Open http://127.0.0.1:8041 and use fictional data. In another Linux terminal run `cd frontend && npm test` for the Chromium flow. It creates a simulated booking and refreshes screenshots. The Python evaluation writes the table and CSV against an isolated database.
+Keep this terminal open. Visit [Skyppy](http://127.0.0.1:8041), [API documentation](http://127.0.0.1:8041/docs) or the [health check](http://127.0.0.1:8041/api/health). FastAPI serves both the frontend and backend. Stop the server with Ctrl+C.
+
+Try asking “What is the maximum parcel weight?” and expand the source. Then ask “Does Skyppy provide insurance?” to see the handoff offer. Use fictional details for bookings.
+
+### 5. Run the tests
+
+From the repository root with the Python environment active, run the assessment and regression checks. They use a temporary database and regenerate the [FAQ](docs/FAQ.md), [results table](docs/TEST_RESULTS.md) and [CSV](docs/TEST_RESULTS.csv).
+
+```sh
+python -m backend.evaluate
+```
+
+For the Linux browser test, keep the server running on port 8041 and open a second terminal in the repository root. This test creates a demo booking and refreshes the screenshots.
+
+```sh
+cd frontend
+npm test
+```
+
+For Docker and Render instructions, see the [deployment guide](docs/DEPLOYMENT.md).
 
 ## System
 
