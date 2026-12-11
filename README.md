@@ -1,5 +1,7 @@
 # Skyppy · Intercity courier
 
+**[Open the live Skyppy demo](https://skyppy-courier.onrender.com/)** · [API health](https://skyppy-courier.onrender.com/api/health)
+
 A mobile-first internship demo by [Gadi Anilkumar](https://github.com/anilkumargadi27-hub). Compare delivery speeds, book a simulated shipment and ask policy questions with a verifiable source.
 
 [Design](https://www.figma.com/design/w3tvwrf7qAfw4q5K6usOA4?node-id=1-2) · [FAQ](docs/FAQ.md) · [Evaluation](docs/TEST_RESULTS.md) · [Product note](docs/WRITEUP.pdf) · [Review guide](docs/INTERVIEW_PREPARATION.md)
